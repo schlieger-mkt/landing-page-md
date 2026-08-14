@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "woltido-vertriebspartner",
+	"main": "src/worker.js",
+	"compatibility_date": "2025-01-01",
+	// Routing (custom domain karriere.woltido.de) je nastavené v dashboardu –
+	// workers_dev: false ať ho deploy neřeší a nepřepíše.
+	"workers_dev": false,
+	"observability": { "enabled": true },
+	"kv_namespaces": [
+		{ "binding": "PAGE", "id": "b9a34473eb7c4c86807a00dca8694cf0" }
+	],
+	"vars": {
+		"DRAIVE_API_URL": "https://backend-production-4d94f.up.railway.app/api"
+	}
+	// DRAIVE_API_KEY = secret (MAKE_INTAKE_API_KEY z Draive backendu):
+	//   npx wrangler secret put DRAIVE_API_KEY --name woltido-vertriebspartner
+}
